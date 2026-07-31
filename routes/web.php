@@ -9,6 +9,6 @@ Route::get('/', function () {
 //     Job innsert Routes
 Route::get('/jobs', [jobController::class, 'jobtype'])->name('jobs');
 Route::post('/jobsCreate', [jobController::class, 'create'])->name('create');
-Route::delete('/jobsdel/{id}', [jobController::class, 'delete']);
-Route::put('/jobsupdate/{id}', [jobController::class, 'update']);
 Route::get('/update/form/{id}', [jobController::class, 'updateForm'])->name('updateForm');
+Route::post('/jobsupdate/{id}', [jobController::class, 'update'])->name('update');
+Route::get('/jobsdel/{id}', [jobController::class, 'delete'])->name('delete');

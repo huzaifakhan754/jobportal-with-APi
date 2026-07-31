@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-md-10">
                 <h1>Update Form</h1>
-                <form action="{{route('create')}}" method="post">
+                <form action="{{route('update',$data['id'])}}" method="post">
                     @csrf
                     <input type="text" value="{{$data['title']}}" class="form-control" name="title">
                     <textarea name="desc" class="form-control" placeholder="desc" id="">{{$data['desc']}}</textarea>

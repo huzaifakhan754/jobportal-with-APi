@@ -35,4 +35,30 @@ class jobController extends Controller
         $data = $respones->json("Data");
           return view('update', compact('data'));
     }
+
+    function update($id,Request $req){
+         $respones = Http::put("http://127.0.0.1:8000/api/jobsupdate/$id",[
+            "title"=> $req->title,
+            "desc"=> $req->desc,
+            "desig"=> $req->desig,
+            "location"=> $req->location,
+            "job_time"=> $req->job_time,
+            "Company"=> $req->Company,
+            "Salary"=> $req->Salary,
+            "user_id"=> $req->user_id,
+            "type_id"=> $req->type_id        
+       ]);
+           if($respones->successful()){
+            return redirect()->route('jobs');
+           }
+    }
+
+    function delete($id){
+         $respones = Http::delete("http://127.0.0.1:8000/api/jobsdel/$id");
+       if($respones->successful()){
+            return redirect()->route('jobs')->with("success","Delete success fully");
+       }else{
+         return redirect()->back();
+       }
+    }
 }
